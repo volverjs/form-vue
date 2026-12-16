@@ -22,7 +22,8 @@ maintained with ❤️ by
 
 ## Install
 
-Requires Node.js 22.12 or newer. For development, use Node.js 26 LTS (`nvm use`) and pnpm 12.
+The npm package supports Node.js `^20.19.0 || >=22.12.0`. On Node.js 20, use VueUse 14 because VueUse 15 requires Node.js 22.
+For development, use Node.js 26 LTS (`nvm use`) and pnpm 12.
 
 ```bash
 # pnpm

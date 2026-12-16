@@ -6,7 +6,7 @@ import ESLint from '@nabla/vite-plugin-eslint'
 import dts from 'vite-plugin-dts'
 
 // https://vitejs.dev/config/
-export default () => {
+export default ({ mode }: { mode: string }) => {
     return defineConfig({
         test: {
             globals: true,
@@ -72,8 +72,8 @@ export default () => {
             // https://github.com/vitejs/vite-plugin-vue
             vue(),
 
-            // https://github.com/gxmari007/vite-plugin-eslint
-            ESLint(),
+            // The ESLint worker outlives Vitest's Vite servers.
+            mode !== 'test' && ESLint(),
 
             // https://github.com/qmhc/vite-plugin-dts
             dts({

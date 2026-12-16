@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.12] - 2026-12-16
+
+### Changed
+
+- The ES module and CommonJS builds now use the updated Vue toolchain. Both still support Node.js 20.19 with VueUse 14, and the Zod 3 and 4 peer ranges are unchanged.
+
 ## [1.1.11] - 2026-11-27
 
 ### Fixed

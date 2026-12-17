@@ -7,38 +7,25 @@ jobs:
     vitest:
         timeout-minutes: 60
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                node-version: [22, 24, 26]
         steps:
             - uses: actions/checkout@v7
-
+            - uses: pnpm/action-setup@v6
             - uses: actions/setup-node@v7
               with:
-                  node-version: 24
-
-            - uses: pnpm/action-setup@v6
-              name: Install pnpm
-              with:
-                cache: true
-
-            - name: Install dependencies
-              run: pnpm install --no-frozen-lockfile
-
-            - name: Build release
-              run: pnpm build
-
-            # `pnpm build` reports type errors without failing, and `vitest run` treats
-            # `expectTypeOf` as a no-op: only `tsc` fails on either.
-            - name: Type-check
-              run: pnpm type-check
-
-            - name: Install Playwright Chromium
-              run: pnpm exec playwright install --with-deps
-
-            - name: Run Vitest test
-              run: pnpm test
-
+                  node-version: ${{ matrix.node-version }}
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            # Vitest treats expectTypeOf as a no-op without a separate type check.
+            - run: pnpm type-check
+            - run: pnpm exec playwright install --with-deps chromium
+            - run: pnpm test
             - uses: actions/upload-artifact@v7
               if: always()
               with:
-                  name: playwright-report
+                  name: playwright-report-node-${{ matrix.node-version }}
                   path: playwright-report/
                   retention-days: 30
